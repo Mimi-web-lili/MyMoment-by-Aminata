@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyMoment — Personal Workspace</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <span class="logo">⌛</span>
+        <h2>MyMoment</h2>
+    </div>
+
+    <p class="brand-subtitle">PERSONAL WORKSPACE</p>
+
+    <nav aria-label="Main navigation">
+        <button class="nav-item active" data-page="day">☀ My Day</button>
+        <button class="nav-item" data-page="tasks">☑ My Tasks</button>
+        <button class="nav-item" data-page="focus">◷ My Focus</button>
+        <button class="nav-item" data-page="habits">✓ My Habits</button>
+        <button class="nav-item" data-page="future">⚑ My Future</button>
+        <button class="nav-item" data-page="insights">▥ My Insights</button>
+    </nav>
+
+    <div class="sidebar-summary">
+        <h4>This week</h4>
+        <p id="weekly-tasks">0 tasks completed</p>
+        <p id="weekly-focus">0 minutes focused</p>
+    </div>
+
+    <div class="profile">
+        <strong>My Workspace</strong>
+        <p>Personal account</p>
+    </div>
+
+</aside>
+
+<main class="workspace">
+
+    <header class="topbar">
+        <div>
+            <p id="current-date"></p>
+            <h1 id="page-title">My Day</h1>
+            <p id="page-description">Make time for what matters.</p>
+        </div>
+
+        <button class="primary-btn" id="add-task">
+            + Add a task
+        </button>
+    </header>
+
+    <!-- MY DAY -->
+
+    <section id="day" class="page active">
+
+        <div class="check-in card">
+
+            <h2>Daily check-in</h2>
+            <p>Let's build a plan that matches your capacity.</p>
+
+            <div class="check-in-grid">
+
+                <div>
+                    <h4>Energy level</h4>
+
+                    <div class="options" data-group="energy">
+                        <button data-value="low">Low</button>
+                        <button data-value="steady" class="selected">Steady</button>
+                        <button data-value="high">High</button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4>Available time</h4>
+
+                    <div class="options" data-group="time">
+                        <button data-value="15">15 min</button>
+                        <button data-value="30">30 min</button>
+                        <button data-value="60" class="selected">60 min</button>
+                        <button data-value="120">120 min</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <h4>What is making it hard to start?</h4>
+
+            <div class="options" data-group="difficulty">
+                <button class="selected" data-value="overwhelmed">
+                    Feeling overwhelmed
+                </button>
+
+                <button data-value="motivation">
+                    Lack of motivation
+                </button>
+
+                <button data-value="fear">
+                    Fear of failure
+                </button>
+
+                <button data-value="distractions">
+                    Distractions
+                </button>
+
+                <button data-value="priorities">
+                    Unclear priorities
+                </button>
+            </div>
+
+            <button
+                id="generate-plan"
+                class="primary-btn"
+                style="margin-top: 22px;">
+                Generate my plan
+            </button>
+
+        </div>
+
+        <article
+            class="card"
+            id="personalized-plan"
+            aria-live="polite"
+            hidden>
+        </article>
+
+        <div class="dashboard-grid">
+
+            <div class="main-column">
+
+                <article class="card">
+                    <h2>Recommended tasks</h2>
+                    <p>Prioritized according to your time and energy.</p>
+                    <div id="recommended-tasks"></div>
+                </article>
+
+                <article class="card task-breakdown">
+                    <h2>Task breakdown</h2>
+                    <p>Big tasks become easier with small steps.</p>
+                    <div id="task-steps"></div>
+                </article>
+
+            </div>
+
+            <div class="right-column">
+
+                <article class="card focus-card">
+                    <h2>Focus timer</h2>
+
+                    <div class="timer-display" id="dashboard-timer">
+                        25:00
+                    </div>
+
+                    <button class="timer-start">Start focus</button>
+                    <button class="timer-reset">Reset</button>
+                </article>
+
+                <article class="card">
+                    <h2>Today's habits</h2>
+                    <div id="daily-habits"></div>
+                </article>
+
+                <article class="card">
+                    <h2>Personal goal</h2>
+                    <div id="daily-goal"></div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MY TASKS -->
+
+    <section id="tasks" class="page">
+
+        <div class="card">
+            <h2>All tasks</h2>
+            <p>Organize your responsibilities and priorities.</p>
+            <div id="task-list"></div>
+        </div>
+
+    </section>
+
+    <!-- MY FOCUS -->
+
+    <section id="focus" class="page">
+
+        <div class="card focus-card">
+
+            <h2>Focus session</h2>
+            <p>One task at a time.</p>
+
+            <div class="options" style="justify-content:center;">
+                <button data-minutes="15">15 min</button>
+                <button data-minutes="25">25 min</button>
+                <button data-minutes="45">45 min</button>
+                <button data-minutes="60">60 min</button>
+            </div>
+
+            <div class="timer-display" id="focus-timer">
+                25:00
+            </div>
+
+            <button class="timer-start">Start focus</button>
+            <button class="timer-reset">Reset</button>
+
+        </div>
+
+        <div class="card">
+            <h2>Session history</h2>
+            <div id="session-history"></div>
+        </div>
+
+    </section>
+
+    <!-- MY HABITS -->
+
+    <section id="habits" class="page">
+
+        <div class="card">
+
+            <h2>My daily habits</h2>
+            <p>Build consistency at your own pace.</p>
+
+            <div id="habit-list"></div>
+
+            <form id="habit-form">
+                <input
+                    id="habit-name"
+                    placeholder="New habit"
+                    aria-label="New habit"
+                    required>
+
+                <button class="primary-btn">
+                    Add habit
+                </button>
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- MY FUTURE -->
+
+    <section id="future" class="page">
+
+        <div class="card">
+
+            <h2>Personal goals</h2>
+            <p>Turn long-term ambitions into achievable milestones.</p>
+
+            <div id="goal-list"></div>
+
+            <form id="goal-form">
+
+                <input
+                    id="goal-name"
+                    placeholder="New personal goal"
+                    aria-label="New personal goal"
+                    required>
+
+                <button class="primary-btn">
+                    Add goal
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- MY INSIGHTS -->
+
+    <section id="insights" class="page">
+
+        <div class="stats-grid">
+
+            <article class="card">
+                <p>Completed tasks</p>
+                <h2 id="completed-count">0</h2>
+            </article>
+
+            <article class="card">
+                <p>Pending tasks</p>
+                <h2 id="pending-count">0</h2>
+            </article>
+
+            <article class="card">
+                <p>Focus duration</p>
+                <h2 id="focus-duration">0 min</h2>
+            </article>
+
+            <article class="card">
+                <p>Completion rate</p>
+                <h2 id="completion-rate">0%</h2>
+            </article>
+
+        </div>
+
+        <article class="card">
+            <h2>Productivity overview</h2>
+            <div id="productivity-chart"></div>
+        </article>
+
+    </section>
+
+</main>
+
+<!-- CREATE TASK MODAL -->
+
+<dialog id="task-modal">
+
+    <form id="task-form">
+
+        <h2>Create a task</h2>
+
+        <label for="task-name">Task name</label>
+        <input id="task-name" required>
+
+        <label for="task-category">Category</label>
+
+        <select id="task-category">
+            <option>University</option>
+            <option>Career</option>
+            <option>Personal</option>
+            <option>Health</option>
+        </select>
+
+        <label for="task-deadline">Deadline</label>
+        <input type="date" id="task-deadline" required>
+
+        <label for="task-duration">
+            Estimated time (minutes)
+        </label>
+
+        <input
+            type="number"
+            id="task-duration"
+            min="1"
+            max="1440"
+            value="30"
+            required>
+
+        <label for="task-priority">Importance</label>
+
+        <select id="task-priority">
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+        </select>
+
+        <label for="task-difficulty">Difficulty</label>
+
+        <select id="task-difficulty">
+            <option value="easy">Easy</option>
+            <option value="moderate">Moderate</option>
+            <option value="hard">Hard</option>
+        </select>
+
+        <button type="submit" class="primary-btn">
+            Create task
+        </button>
+
+        <button type="button" id="close-modal">
+            Cancel
+        </button>
+
+    </form>
+
+</dialog>
+
+</body>
+</html>
